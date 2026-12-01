@@ -44,6 +44,8 @@ Ask the user what to do: launch some ready items (which, and how many: there is 
 
 ## 3. Launch workers
 
+Before the first launch, settle the open questions, so that workers start at once instead of waiting for the go: for each item the user chose, read it (`backlog show <ID>`) and the requirements and design it references, and list the choices they do not settle (for example a library, a behavior on an edge case, a file layout). Ask the user all of them in one go (use a structured question tool if available); an item whose questions stay open can still be launched, and its worker will report `ready`. Skip this when the user asked to review the plans before any implementation.
+
 For each item the user chose:
 
 1. Before the first clone, `git fetch origin` and check that `git log --oneline origin/main..main` is empty: workers clone from `origin` and would miss unpushed commits (for example an added item whose push failed). If it is not empty, stop and ask the user whether to push `main`; push only on their explicit request.
@@ -60,7 +62,11 @@ For each item the user chose:
    Implement the item (at once, or after the go) and complete it with the finish-task procedure.
    Never merge, never push main, never remove clones and never start other agents.
    When the item is Done, or Blocked, report one line the same way.
+   In every report, write the real text in place of <detail>: the plan (and the questions) for
+   started and ready, the result for done, the reason for blocked.
    ```
+
+   If the user settled choices for the item before the launch, add them after the first line: `Choices settled by the user: <choices>. Do not ask them again.`
 
    By default the go is given with the launch: the worker waits only if it has questions. Only if the user asked to review the plans before any implementation, replace the three lines from "If you have open questions" to "without waiting." with `Report "<ID> ready:" with the plan and any open questions: <report instruction>. Then stop and wait for the go.` and treat every worker as **Ready** (§4).
 

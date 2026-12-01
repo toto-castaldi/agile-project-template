@@ -22,6 +22,7 @@ Optional mode in which one agent, the orchestrator, runs several items at the sa
 - **Workers:** each worker handles exactly one item, in its own clone.
   - A fresh clone must be workable as it is. There is no setup hook: the worker prepares whatever the project documents (for example the install command in `AGENTS.md` §6).
   - A launched worker runs the start of the `start-task` procedure in its clone: it claims the item (branch created and pushed, `In Progress`, §1), reads the referenced requirements and design, and prepares a short plan (approach, files it will touch).
+  - Before launching, the orchestrator asks the user the choices that the item, requirements and design do not settle, and passes the answers in the worker's task, so that most workers need no go.
   - By default the launch is the **go**: without open questions, the worker reports `started` to the orchestrator with its plan and implements the item.
   - With open questions for the user (a choice the item, requirements and design do not settle), it reports `ready` with the plan and the questions, stops, and implements only after an explicit go from the user, given directly in the worker or relayed by the orchestrator. When the user asks at launch to review the plans first, every worker reports `ready` and waits for the go.
   - It completes the item with the `finish-task` procedure, pushing the item branch on every state change (§1).
