@@ -80,7 +80,7 @@ None.
 
 ## 10. Parallel work
 
-Settings of `docs/PROCESS-PARALLEL.md`, which explains them; read it before working on an item if `Shared claims` or `Parallel work` is `on`.
+Settings of `docs/PROCESS-PARALLEL.md`, which explains them. If `Shared claims` is `on`, read its §1 before working on an item; a worker of parallel work also reads the **Workers** list of its §2, and the orchestrator follows the `orchestrate` skill.
 
 - **Shared claims:** `<on | off>`
 - **Parallel work:** `<on | off>`

@@ -53,7 +53,8 @@ For each item the user chose:
 3. Task for the worker, in the project language for the free text, with the report instruction of the mode file (**Start**):
 
    ```text
-   You are the worker for <ID> in this clone. Follow docs/PROCESS-PARALLEL.md §2 (worker role).
+   You are the worker for <ID> in this clone. Follow the Workers list of docs/PROCESS-PARALLEL.md §2
+   (read only that list and §1, not the rest of the file).
    Start the item with the start-task procedure (shared claims are on: push the item branch at every
    state change) and prepare a plan of at most five lines (approach, files you will touch).
    If you have open questions for the user (a choice the item, requirements and design do not settle),
