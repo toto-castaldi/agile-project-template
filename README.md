@@ -71,13 +71,14 @@ docs/spikes/               spike reports
 
   Use `false` to disable the shortcut and keep only `/backlog`. Choose a key that `/hotkeys` does not list, or pi warns about the conflict.
 - `←`/`→` (or `↑`/`↓`) move to the previous/next item across epics and versions, `Home`/`End` to the first/last one, `PgUp`/`PgDn` scroll a long item, `Esc` or `q` closes it.
+- `Enter` (or `o`) on a `Todo` item queues it for `orchestrate`: an empty editor gets `/skill:orchestrate <ID>`, an editor that already starts with `/skill:orchestrate` gets the ID added at the end; `Enter` on a queued item removes it. The header lists the queued IDs and the title of a queued item shows `(queued)`. The editor is only filled, never sent: close the overlay and send it. An editor with other text is left alone.
 - `t`, `p` and `s` cycle the Type (`all`, `User Story`, `Task`, `Spike`, `Bug`), Priority (`all`, `P0`, `P1`, `P2`) and Status (`all`, `Todo`, `In Progress`, `Blocked`, `Done`, `Dropped`) filters; `T`, `P` and `S` cycle backwards. Navigation visits only the items that match all three, and the header shows the position among them and the total, for example `2 / 5 (12 total)`.
 - The filters start as `Type: all · Priority: all · Status: Todo` and are kept for the rest of the pi session; restarting pi or running `/reload` resets them. They are never saved to disk.
 - States come from item branches too, so parallel agents in different clones or directories see what the others have started. The overlay asks the backlog CLI (`export --json --branches`), which applies the rules of `docs/PROCESS-PARALLEL.md` §1: each item is shown as it is on its unmerged item branch, local or remote-tracking; a local branch wins over the remote-tracking one with the same name, and on an item branch its own item keeps the working-tree copy. Items that exist only in a branch are not shown.
 - At every opening, inside a git repository with a remote, the overlay opens at once with the current directory, then shows the states from the local refs, then `fetching…` while the CLI runs `git fetch --prune` (10 s timeout), and updates when the fetch completes, keeping the current item and the filters. If the fetch fails it shows `fetch failed: showing last known state`.
 - The header shows `from <ref>` when an item comes from a branch, and `also in: <refs>` when more than one unmerged branch carries it (the one with the most recent commit is shown). Filters apply to these resolved states.
 - Dependencies that are `Done` are shown in the muted color; while any dependency of an item is not `Done`, its ID in the title is muted too.
-- It never modifies files: state changes stay with the skills. The fetch updates only git refs.
+- It never modifies files: state changes stay with the skills. The fetch updates only git refs; `Enter` changes only the editor.
 - pi loads project extensions only after the project is trusted. Projects that do not use pi can delete `.pi/extensions/`.
 
 ## Backlog pane in Claude Code
@@ -88,8 +89,9 @@ docs/spikes/               spike reports
 - `n`/`b` move to the next/previous item across epics and versions, `g`/`e` to the first/last one, the arrows scroll a long item.
 - `t`, `p` and `s` cycle the Type, Priority and Status filters, with the same values and defaults as the pi overlay; `x` resets them. They are kept for the rest of the Claude Code session.
 - `r` reads the backlog and the item branches again; `/backlog` on an open pane does the same.
+- `Enter` (or `o`) queues the item for `orchestrate` in the prompt, with `/orchestrate <ID> …`, as in the pi overlay. The prompt is only filled, never sent: `Esc` or `ctrl+x tab` gives the keys back to it.
 - States from item branches, `from <ref>`, `also in: <refs>`, `fetching…`, `fetch failed: showing last known state` and the muted `Done` dependencies and IDs work as in the pi overlay: both render the same `backlog export --json --branches` (`docs/PROCESS-PARALLEL.md` §1).
-- It never modifies files; the fetch updates only git refs. Claude Code may write type declarations for editors into the plugin's `.claude-plugin/types/` when it loads it; `.gitignore` excludes them.
+- It never modifies files; the fetch updates only git refs and `Enter` changes only the prompt. Claude Code may write type declarations for editors into the plugin's `.claude-plugin/types/` when it loads it; `.gitignore` excludes them.
 - It is a plugin, not a skill: it has no `SKILL.md` and must never get one, so that pi and Claude Code do not list it as a skill. Projects that do not use Claude Code can delete the folder.
 
 ## Template check at startup
