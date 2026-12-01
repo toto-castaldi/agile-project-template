@@ -187,6 +187,11 @@ function toBacklogItem(record: BacklogRecord, lookup: Lookup, done: ReadonlySet<
 	if (strings(record.remarks).length > 0) body.push("- **Remarks:**", ...strings(record.remarks).map((r) => `  - ${r}`));
 	if (record.blocked_by) body.push(`- **Blocked by:** ${String(record.blocked_by)}`);
 	if (record.outcome) body.push(`- **Outcome:** ${String(record.outcome)} (${String(record.closed_at)})`);
+	if (strings(record.manual_checks).length > 0) {
+		const state = record.manual_check_result ? "verified" : "pending, verify before the merge";
+		body.push(`- **Manual checks (${state}):**`, ...strings(record.manual_checks).map((c) => `  - ${c}`));
+	}
+	if (record.manual_check_result) body.push(`- **Manual check result:** ${String(record.manual_check_result)}`);
 	if (record.changelog) body.push(`- **Changelog:** ${String(record.changelog)}`);
 
 	const versionId = record.version ? String(record.version) : undefined;
