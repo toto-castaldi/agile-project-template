@@ -116,5 +116,6 @@ If a criterion cannot be met, the item is not `Done`: keep working, mark it `Blo
 3. New work not in the backlog is added first (and to requirements if it changes behavior). Adopting a template release is the only exception (`docs/process/release.md` §2).
 4. If a request is ambiguous, conflicts with documents or changes the scope of the version, ask before acting.
 5. Report outcomes faithfully: failing tests, skipped steps and unverified behavior are stated explicitly.
+6. Keep verbose output out of the context: run the gate, test suites and builds with their output redirected to a log file outside the repository, show only the summary and the failures, and read the log only when something fails.
 
 The procedures are the skills in `.agents/skills/`; their rules apply even when work is requested in natural language. Other agent tooling, such as read-only viewers, never changes these rules.
