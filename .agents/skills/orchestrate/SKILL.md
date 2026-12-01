@@ -28,7 +28,7 @@ This file holds the steps common to every mode. How workers are started, followe
    - **Claude Code mode**: you run inside Claude Code, without Herdr. Workers are headless Claude Code sessions (`claude -p`), one turn at a time, run as background commands;
    - **manual mode**: the user starts and follows the workers.
 
-   Worker command: if you run inside Claude Code (`CLAUDECODE` is `1`), workers are Claude Code sessions started with `--dangerously-skip-permissions` (in Herdr and manual mode `claude --dangerously-skip-permissions`, in Claude Code mode as in its mode file) and `Worker agent command` is not used; otherwise it is `Worker agent command`. Tell the user which mode and worker command are used and, for Claude Code workers, that with `--dangerously-skip-permissions` they run every command in their clone without asking (in Herdr mode you also confirm their folder trust dialog for the clones you create, `herdr.md` **Start**).
+   Worker command: inside Claude Code (`CLAUDECODE` is `1`), workers are Claude Code sessions with `--dangerously-skip-permissions` (`claude --dangerously-skip-permissions` in Herdr and manual mode, as in its mode file in Claude Code mode); otherwise `Worker agent command`. Tell the user the mode, the worker command and, for Claude Code workers, that they run every command in their clone without asking (in Herdr mode you also confirm their folder trust dialog, `herdr.md` **Start**).
 6. Read only `.agents/skills/orchestrate/<mode>.md`, with the mode printed in step 5, never the other mode files.
 
 ## 2. Show the situation
@@ -95,7 +95,7 @@ The user may also give the go, or change the plan, directly in the worker (mode 
 
 ## 6. Merge
 
-Merge only on explicit user request, one item at a time, in this clone, following the `merge-task` procedure for the item branch (it fetches the branch from `origin`). A conflict in `backlog/` is resolved as in `docs/process/git.md` §3. Any other conflict that is not obvious: abort and report. If the item's records on the branch are wrong (for example a date), do not fix them in the merge: with the user's agreement, ask the worker to fix them with a commit on its branch (mode file, **Send**), on its report (§4) check the push, then merge. After a successful merge, clean up the item at once (§7) without asking for confirmation: the merge request covers it. Then propose the next merge, if any.
+Merge only on explicit user request, one item at a time, in this clone, following the `merge-task` procedure for the item branch (it fetches the branch from `origin`). `merge-task` runs only on request, so read `.agents/skills/merge-task/SKILL.md` and `docs/process/git.md` §3 once per session, not at every merge. A conflict in `backlog/` is resolved as in `docs/process/git.md` §3. Any other conflict that is not obvious: abort and report. If `merge-task` finds the item's records wrong, do not fix them in the merge: with the user's agreement ask the worker to fix them on its branch (mode file, **Send**), check the push on its report (§4), then merge. After a successful merge, clean up the item at once (§7) without asking for confirmation: the merge request covers it. Then propose the next merge, if any.
 
 ## 7. Clean up
 
