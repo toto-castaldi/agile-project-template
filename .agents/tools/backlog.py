@@ -2137,19 +2137,19 @@ def cmd_template_check(store: Store, args) -> int:
 
 
 def add_item_options(parser: argparse.ArgumentParser, creating: bool) -> None:
-    parser.add_argument("--title", required=creating)
+    parser.add_argument("--title", required=creating, help="short title, in the project language")
     parser.add_argument("--version", help="an empty value on edit makes the item unassigned")
-    parser.add_argument("--epic", required=creating)
-    parser.add_argument("--priority", required=creating, choices=None if not creating else PRIORITIES)
-    parser.add_argument("--module")
+    parser.add_argument("--epic", required=creating, help="epic ID, e.g. EPIC-001")
+    parser.add_argument("--priority", required=creating, choices=None if not creating else PRIORITIES, help="P0, P1 or P2")
+    parser.add_argument("--module", help="module ID of docs/design/modules.md, e.g. MOD-001")
     parser.add_argument("--dependencies", metavar="IDS", help="comma-separated item IDs")
     parser.add_argument("--requirements", metavar="IDS", help="comma-separated requirement IDs")
-    parser.add_argument("--design-references", dest="design_references", metavar="REFS", help="comma-separated references")
-    parser.add_argument("--description")
-    parser.add_argument("--found-in", dest="found_in")
-    parser.add_argument("--steps-to-reproduce", dest="steps_to_reproduce")
-    parser.add_argument("--expected")
-    parser.add_argument("--actual")
+    parser.add_argument("--design-references", dest="design_references", metavar="REFS", help="comma-separated: design/<topic>, requirements/<name>, ADR-NNN, PROCESS §N, process/<name> [§N], AGENTS §N")
+    parser.add_argument("--description", help="optional free text")
+    parser.add_argument("--found-in", dest="found_in", help="Bug: version or commit where it was found")
+    parser.add_argument("--steps-to-reproduce", dest="steps_to_reproduce", help="Bug: steps to reproduce")
+    parser.add_argument("--expected", help="Bug: expected behavior")
+    parser.add_argument("--actual", help="Bug: actual behavior")
     parser.add_argument(
         "--criterion", action="append", required=creating, metavar="TEXT",
         help="acceptance criterion, repeatable; with edit the given list replaces the existing one",
@@ -2192,7 +2192,7 @@ def compact_help(parser: argparse.ArgumentParser) -> str:
 
 def reading(subparsers, name: str, handler, help_text: str, branches: bool = True):
     parser = subparsers.add_parser(name, help=help_text)
-    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--json", action="store_true", help="machine-readable output")
     if branches:
         parser.add_argument(
             "--branches", action="store_true",
@@ -2211,10 +2211,10 @@ def writing(subparsers, name: str, handler, help_text: str):
 
 def list_file_parser(subparsers, name: str, file_name: str, help_text: str):
     parser = subparsers.add_parser(name, help=help_text)
-    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--json", action="store_true", help="machine-readable output")
     group = parser.add_mutually_exclusive_group()
-    group.add_argument("--add", metavar="TEXT")
-    group.add_argument("--remove", metavar="N", type=int)
+    group.add_argument("--add", metavar="TEXT", help="append one entry")
+    group.add_argument("--remove", metavar="N", type=int, help="remove entry N (1 is the first)")
     parser.set_defaults(handler=lambda store, args: bullets_command(store, args, file_name))
 
 
@@ -2225,12 +2225,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     reading(commands, "status", cmd_status, "short project status")
     listing = reading(commands, "list", cmd_list, "list items; Done and Dropped only on request")
-    listing.add_argument("--version")
-    listing.add_argument("--epic")
-    listing.add_argument("--type", choices=[name for name, _ in TYPES.values()])
-    listing.add_argument("--priority", choices=PRIORITIES)
-    listing.add_argument("--status", choices=STATES)
-    listing.add_argument("--module")
+    listing.add_argument("--version", help="only the items of this version, e.g. v0.2.0")
+    listing.add_argument("--epic", help="only the items of this epic")
+    listing.add_argument("--type", choices=[name for name, _ in TYPES.values()], help="only the items of this type")
+    listing.add_argument("--priority", choices=PRIORITIES, help="only the items of this priority")
+    listing.add_argument("--status", choices=STATES, help="only the items in this state")
+    listing.add_argument("--module", help="only the items of this module")
     listing.add_argument("--include-closed", action="store_true", help="also list Done and Dropped items")
     listing.add_argument("--limit", type=int, default=DEFAULT_LIST_LIMIT, help="0 means no limit")
     ready = reading(commands, "ready", cmd_ready, "Todo items of open versions with all dependencies Done")
@@ -2246,7 +2246,7 @@ def build_parser() -> argparse.ArgumentParser:
     list_file_parser(commands, "ideas", "IDEAS.md", "read or change the unassigned ideas")
 
     add = writing(commands, "add", cmd_add, "create an item and assign its ID")
-    add.add_argument("--type", required=True, choices=list(TYPES))
+    add.add_argument("--type", required=True, choices=list(TYPES), help="US user story, TEC task, SPIKE spike, BUG bug")
     add.add_argument("--unassigned", action="store_true", help="no version yet: the item cannot start until it has one")
     add_item_options(add, creating=True)
     edit = writing(commands, "edit", cmd_edit, "change the fields of an item; an empty value clears an optional field")
@@ -2259,39 +2259,39 @@ def build_parser() -> argparse.ArgumentParser:
     start.add_argument("--override-dependencies", metavar="REASON", help="only on explicit user request")
     block = writing(commands, "block", cmd_block, "set Blocked")
     block.add_argument("id")
-    block.add_argument("--reason", required=True)
+    block.add_argument("--reason", required=True, help="what blocks the item; shown as Blocked by")
     resume = writing(commands, "resume", cmd_resume, "leave Blocked")
     resume.add_argument("id")
     done = writing(commands, "done", cmd_done, "In Progress to Done")
     done.add_argument("id")
-    done.add_argument("--outcome", required=True)
+    done.add_argument("--outcome", required=True, help="what was delivered and verified")
     done.add_argument("--changelog", metavar="ENTRY", help="user-visible change: '<Added|Changed|Fixed|Removed>: <one line>'")
     reopen = writing(commands, "reopen", cmd_reopen, "leave Done")
     reopen.add_argument("id")
     drop = writing(commands, "drop", cmd_drop, "set Dropped; the file is kept so the ID is never reused")
     drop.add_argument("id")
-    drop.add_argument("--reason", required=True)
+    drop.add_argument("--reason", required=True, help="why the item is dropped")
 
     version = commands.add_parser("version", help="version records").add_subparsers(dest="action", required=True)
     version_add = writing(version, "add", cmd_version_add, "create a version, Open unless --planned")
     version_add.add_argument("id")
-    version_add.add_argument("--goal", required=True)
+    version_add.add_argument("--goal", required=True, help="what the version delivers")
     version_add.add_argument("--planned", action="store_true", help="a future version, not open yet")
     version_open = writing(version, "open", cmd_version_open, "Planned to Open")
     version_open.add_argument("id")
     version_edit = writing(version, "edit", cmd_version_edit, "change the goal or record a scope change")
     version_edit.add_argument("id")
-    version_edit.add_argument("--goal")
+    version_edit.add_argument("--goal", help="new goal of the version")
     version_edit.add_argument("--scope-change", dest="scope_change", metavar="TEXT", help="appended with today's date")
 
     epic = commands.add_parser("epic", help="epic records").add_subparsers(dest="action", required=True)
     epic_add = writing(epic, "add", cmd_epic_add, "create an epic and assign its ID")
-    epic_add.add_argument("--title", required=True)
-    epic_add.add_argument("--scope", required=True)
+    epic_add.add_argument("--title", required=True, help="short title")
+    epic_add.add_argument("--scope", required=True, help="what the epic covers")
     epic_edit = writing(epic, "edit", cmd_epic_edit, "change title or scope")
     epic_edit.add_argument("id")
-    epic_edit.add_argument("--title")
-    epic_edit.add_argument("--scope")
+    epic_edit.add_argument("--title", help="new title")
+    epic_edit.add_argument("--scope", help="new scope")
 
     importer = writing(commands, "import-md", cmd_import_md, "migrate a BACKLOG.md into an empty store")
     importer.add_argument("--from", dest="source", type=Path, help="default: BACKLOG.md of the project")
@@ -2321,7 +2321,7 @@ def build_parser() -> argparse.ArgumentParser:
         commands, "template-check", cmd_template_check,
         "compare the Process version with the latest release of the template; never fails, read-only",
     )
-    check_template.add_argument("--format", choices=("text", "json", "claude-hook"), default="text")
+    check_template.add_argument("--format", choices=("text", "json", "claude-hook"), default="text", help="claude-hook: the JSON of a Claude Code SessionStart hook")
     check_template.add_argument("--quiet", action="store_true", help="with text, print only when an update is available")
     parser.format_help = lambda: compact_help(parser)
     parser.format_usage = lambda: f"usage: {parser.prog} <command> [options] (--help lists the commands)\n"
