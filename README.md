@@ -89,9 +89,9 @@ docs/spikes/               spike reports
 - `n`/`b` move to the next/previous item across epics and versions, `g`/`e` to the first/last one, the arrows scroll a long item.
 - `t`, `p` and `s` cycle the Type, Priority and Status filters, with the same values and defaults as the pi overlay; `x` resets them. They are kept for the rest of the Claude Code session.
 - `r` reads the backlog and the item branches again; `/backlog` on an open pane does the same.
-- `Enter` (or `o`) queues the item for `orchestrate` in the prompt, with `/orchestrate <ID> …`, as in the pi overlay. The prompt is only filled, never sent: `Esc` or `ctrl+x tab` gives the keys back to it.
+- `Enter` (or `o`) queues the item for `orchestrate` with the same rules as the pi overlay, and keeps the keys in the pane. Unlike in pi, the prompt gets `/orchestrate <ID> …` only when the pane closes (`Esc`, `q` or the close mark), because a fill gives the keys to the prompt. The queue starts from the `/orchestrate` command in the prompt and follows the edits made there. The prompt is only filled, never sent.
 - States from item branches, `from <ref>`, `also in: <refs>`, `fetching…`, `fetch failed: showing last known state` and the muted `Done` dependencies and IDs work as in the pi overlay: both render the same `backlog export --json --branches` (`docs/PROCESS-PARALLEL.md` §1).
-- It never modifies files; the fetch updates only git refs and `Enter` changes only the prompt. Claude Code may write type declarations for editors into the plugin's `.claude-plugin/types/` when it loads it; `.gitignore` excludes them.
+- It never modifies files; the fetch updates only git refs and the close changes only the prompt. Claude Code may write type declarations for editors into the plugin's `.claude-plugin/types/` when it loads it; `.gitignore` excludes them.
 - It is a plugin, not a skill: it has no `SKILL.md` and must never get one, so that pi and Claude Code do not list it as a skill. Projects that do not use Claude Code can delete the folder.
 
 ## Template check at startup
