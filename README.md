@@ -28,6 +28,7 @@ Python 3.10 or newer, standard library only: the backlog lives in `backlog/` and
 ```text
 AGENTS.md                  project-specific rules for agents (filled at kickoff)
 CLAUDE.md                  imports AGENTS.md and docs/PROCESS.md (the core) for Claude Code
+LICENSE                    license of the template (replaced or removed at kickoff)
 backlog/                   product backlog: versions, epics, items (one JSON file each), notes, ideas
 CHANGELOG.md               changes per released version
 docs/PROCESS.md            the shared process: rules every session needs (identical in every project)
@@ -135,3 +136,7 @@ To move a project to the process split into `docs/PROCESS.md` and `docs/process/
 3. Run `backlog check`: it now rejects a `PROCESS §N` or `process/<name> §N` whose section does not exist.
 
 To bring process improvements from the template into an existing project, run `update-template` (pi: `/skill:update-template`, Claude Code: `/update-template`): on a clean `main`, without a backlog item, it copies the project-agnostic files listed in `docs/process/release.md` §2 from the latest release, runs the migration steps of the major releases in between, checks the backlog and commits, pushing only after you confirm. A project older than the skill copies `.agents/skills/update-template/` from the template first. The template check needs the `Template` line of `docs/PROCESS.md` (template 4.3.0 and later) and runs from the next start of pi or Claude Code. Projects that use modules can then document them in `docs/design/modules.md` and assign them to items; existing projects without modules need no module catalog. To adopt shared claims, add `## 10. Parallel work` with `` - **Shared claims:** `on` `` to the project's `AGENTS.md`; without that section they stay off. To adopt parallel work as well, add `` - **Parallel work:** `on` `` (and optionally `Workspace root` and `Worker agent command`) to the same section; without it, parallel work stays off. From template 4.4.0 item branches no longer edit `CHANGELOG.md`: `finish-task` records the user-visible change with `backlog done --changelog` and `close-version` generates the section of the version; lines already under `[Unreleased]` are moved into that section at the next close. Workers run unattended: if the project sets `Worker agent command` to plain `pi`, change it to `pi --approve`, or each worker stops on the folder trust dialog.
+
+## License
+
+[MIT No Attribution](LICENSE) (MIT-0): use, copy and change the template freely, with no obligation to keep its copyright notice. Projects created from it choose their own license: the kickoff asks for it and replaces or removes `LICENSE`.

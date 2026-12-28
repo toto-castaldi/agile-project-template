@@ -28,7 +28,7 @@
     "`docs/requirements/` contains goal, actors, in/out of scope and areas in `README.md`, the glossary, the release acceptance criteria of v0.1.0 in `acceptance.md`, and one file per first functional and non-functional requirement with a stable ID.",
     "`docs/design/` contains the initial architectural decisions and the open decisions to be closed by backlog items in `README.md`, and one file per known design topic.",
     "The backlog contains the goal of v0.1.0, its epics and its items with dependencies, requirements and acceptance criteria; ideas outside v0.1.0 are recorded as unassigned ideas.",
-    "`README.md` presents the project instead of the template; `CHANGELOG.md` and `.gitignore` are adapted to the project.",
+    "`README.md` presents the project instead of the template; `CHANGELOG.md` and `.gitignore` are adapted to the project; `LICENSE` is the license chosen for the project, or is removed.",
     "`backlog check` passes."
   ]
 }
